@@ -64,4 +64,8 @@ def test_calculate_ndcg_at_k():
     expected = actual_dcg / ideal_dcg
     assert abs(ndcg - expected) < 1e-10
 
+    # k larger than number of relevance scores
+    # Python slicing handles this gracefully by using available items
+    assert calculate_ndcg_at_k([1.0, 0.0], 5) == 1.0
+    assert calculate_ndcg_at_k([1.0], 3) == 1.0
 import math

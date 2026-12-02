@@ -13,7 +13,11 @@ def calculate_ndcg_at_k(relevance_scores: List[float], k: int) -> float:
         k: Cutoff rank for NDCG calculation
 
     Returns:
-        NDCG@K score in range [0.0, 1.0]
+        NDCG@K score in range [0.0, 1.0]. If k > len(relevance_scores),
+        available items are used (Python slicing behavior).
+
+    Raises:
+        None
     """
     if not relevance_scores or k <= 0:
         return 0.0

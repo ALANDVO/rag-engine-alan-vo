@@ -68,4 +68,15 @@ def test_calculate_ndcg_at_k():
     # Python slicing handles this gracefully by using available items
     assert calculate_ndcg_at_k([1.0, 0.0], 5) == 1.0
     assert calculate_ndcg_at_k([1.0], 3) == 1.0
+
+
+def test_calculate_ndcg_at_k_k1_boundary():
+    # Single relevant item at k=1
+    assert calculate_ndcg_at_k([1.0], 1) == 1.0
+    # Single irrelevant item at k=1
+    assert calculate_ndcg_at_k([0.0], 1) == 0.0
+    # Relevant at position 1 with k=1
+    assert calculate_ndcg_at_k([1.0, 0.0], 1) == 1.0
+    # Relevant at position 2 with k=1 (first item is not relevant)
+    assert calculate_ndcg_at_k([0.0, 1.0], 1) == 0.0
 import math
